@@ -1,64 +1,92 @@
 ---
-title: "Programowanie w 2026: szybsze narzędzia, nowe oczekiwania"
-publishedDate: 2026-12-06
-draft: true
-description: "Rust w narzędziach JavaScript, dojrzewanie ekosystemu i praca z AI. Co przyspiesza, a co nadal wymaga czasu i uwagi człowieka?"
+title: "Podsumowanie 2026"
+publishedDate: 2026-12-04
+draft: false
+description: "Co zmieniło przez rok w ekosystemie JS i nie tylko."
 tags: ["Frontend", "AI", "Kariera"]
-relatedPosts: ["ai-a-szybkosc-pracy", "proces-programowania"]
 ---
 
-Programowanie w 2026 kojarzy mi się z rosnącą różnicą między tempem tworzenia kodu a czasem potrzebnym na jego zrozumienie. Szybsze narzędzia podnoszą oczekiwania wobec tempa pracy, ale zdobywanie wiedzy o projekcie nie przyspiesza równie łatwo.
+## Jaki był 2026?
 
-Widać to na dwóch poziomach: narzędzia JavaScript skracają czas budowania aplikacji, a AI pomaga szybciej przygotować implementację. W obu przypadkach pozostaje pytanie, co zrobimy z odzyskanym czasem i kto oceni, czy gotowy kod rzeczywiście nadaje się do wdrożenia.
+Dla mnie ten rok był chyba jednym z najdziwniejszych, odkąd interesuję się programowaniem. Z jednej strony zaobserwowałem mniej eksperymentów ze strony frontendu, a z drugiej strony totalny chaos spowodowany AI.
 
-## Rust pod maską JavaScriptu
+## Frameworki frontendowe
 
-Dobrym przykładem jest wydane w marcu [Vite 8](https://vite.dev/blog/announcing-vite8). Wcześniej Vite korzystało z esbuild i Rollupa do różnych etapów pracy. Teraz bundling opiera się na napisanym w Ruście Rolldownie, a transformacje obsługuje Oxc.
+W tym roku zostały wydane frameworki:
 
-To przykład „rustification”, czyli przenoszenia narzędzi obsługujących JavaScript na implementacje w Ruście. Korzystamy z nich bez zmiany języka samej aplikacji. Ważna jest też spójność: wspólny fundament ma ograniczyć rozbieżności między wcześniejszymi ścieżkami przetwarzania kodu.
+### Next.js 16.x
 
-Autorzy Vite opisują testowanie kompatybilności z istniejącymi pluginami i frameworkami przed stabilnym wydaniem. Właśnie takiego dojrzewania oczekuję od ekosystemu: szybszych narzędzi, które wymagają mniej pracy przy integracji i utrzymaniu. [Źródło: ogłoszenie Vite 8](https://vite.dev/blog/announcing-vite8).
+Pierwszy rok bez nowej wersji głównej Next.js. Widać, że autorzy skupili się na usprawnieniach DX i pracy z agentami.
 
-Krótszy build usuwa część czekania. AI idzie o krok dalej, bo przyspiesza samo powstawanie kodu. Wtedy większa część pracy pozostaje po stronie osoby, która musi ten kod zrozumieć i zaakceptować.
+### TanStack Start v1
 
-## Piszę mniej, ale nadal muszę rozumieć
+Stabilna wersja meta-frameworka do Reacta. Zajęło to **ponad** 2 lata, co moim zdaniem jest zbyt długo.
 
-W pracy z AI zauważyłem, że część czasu przesuwa się z pisania na czytanie i ocenianie. Model może szybko przygotować implementację, ale muszę sprawdzić jej zgodność z resztą aplikacji, obsługę błędów i założenia, których nie opisałem wprost.
+### Solid 2.0
 
-Przy systemie oceniania produktów dostałem między innymi kod niespójny ze schematem bazy i brakującą walidację. Opisałem ten przypadek szerzej we wpisie [Kiedy AI faktycznie przyspiesza moją pracę](/blog/ai-a-szybkosc-pracy). Pierwszy wynik powstał szybko, ale pozostawało jeszcze sporo pracy przed uznaniem zadania za skończone.
+Po pięciu latach od wersji 1.0 Solid dostał asynchroniczność wbudowaną w graf reaktywności, więc `createResource` przestał być potrzebny. Wersja przynosi breaking changes, a SolidStart zostaje wycofany na rzecz trybu Start jako wtyczki Vite.
 
-To wymaga innego rodzaju skupienia. Pisząc fragment samemu, stopniowo buduję jego obraz w głowie. Czytając gotową zmianę, muszę ten obraz odtworzyć. Przy małym zadaniu bywa to wygodne. Przy dużym łatwo zatwierdzić coś, co wygląda sensownie, zanim naprawdę zrozumiem wszystkie zależności.
+### Remix 3.0
 
-## Kto dostaje zaoszczędzony czas?
+Remix 3 **porzuca Reacta** i stawia na standardy webowe, więc to raczej nowy początek niż kolejna wersja. Dotychczasowe aplikacje Remix 2 mają być kontynuowane na React Router v7.
 
-Najciekawsze pytanie dotyczy dla mnie oczekiwań. Jeśli implementacja zajmuje mniej czasu, co robimy z tą oszczędnością? Możemy lepiej przetestować rozwiązanie, poprawić dokumentację albo wcześniej skończyć pracę. Możemy też od razu dołożyć kolejne zadanie.
+### Angular 22
 
-Wyobraźmy sobie zespół, który szybciej tworzy pull requesty, ale nie ma więcej czasu na ich sprawdzanie. Liczba gotowych zmian rośnie, a razem z nią kolejka do review. Samo przyspieszenie pisania nie rozwiązuje wtedy problemu dostarczania oprogramowania.
+Wydanie „dojrzewania": Signal Forms, `resource` i Angular Aria są już stabilne. Domyślnym wykrywaniem zmian jest teraz OnPush, a `HttpClient` używa Fetch. Wymaga TypeScript 6 i Node 22+.
 
-Szybki prototyp łatwo staje się punktem odniesienia dla terminu oddania gotowego produktu. Na demonstracji nie widać wszystkiego, co trzeba zrobić z uprawnieniami, awariami czy migracją danych. Wyjaśnienie, ile pracy zostało za działającym ekranem, staje się częścią zadania programisty.
+## Tooling
 
-## Jak zdobywać doświadczenie, kiedy można pominąć próbę?
+### Vite 8
 
-Jest jeszcze kwestia nauki. Jeśli od razu deleguję zadanie, mogę ominąć moment, w którym musiałbym sam znaleźć błąd, przeczytać dokumentację i zrozumieć, dlaczego pierwsze rozwiązanie nie działało.
+Wersja stabilna wyszła w marcu i zastępuje esbuilda oraz Rollupa jednym bundlerem, **Rolldownem** napisanym w Rust. Zespół obiecuje buildy nawet 10-30x szybsze, przy zachowaniu kompatybilności z pluginami. Razem z Oxc tworzy to spójny, zunifikowany toolchain.
 
-AI może też pomóc przejść przez ten proces: wyjaśnić kod, porównać warianty albo podsunąć przypadek, którego nie uwzględniłem. Dużo zależy od tego, czy kończę na otrzymaniu odpowiedzi, czy potrafię ją później samodzielnie uzasadnić i zmienić.
+### TypeScript 7
 
-Dlatego zostawiam sobie zadania, które chcę wykonać sam. Czasem dla nauki, czasem dla satysfakcji. Nie każda czynność, którą można zautomatyzować, jest dla mnie wyłącznie kosztem.
+Natywny port TypeScripta napisany w **Go**, stabilny od lipca. Pełne buildy są szybsze 8-12x, a edytor pokazuje pierwszy błąd po ułamku sekundy zamiast kilkunastu. Poprzednia wersja (6.0) była głównie krokiem przejściowym.
 
-## Dlaczego stawiam na wszechstronność
+### tsrs
 
-W dyskusjach o karierze wszechstronność bywa przedstawiana jako brak specjalizacji. „Znasz się na wszystkim, czyli na niczym”. Myślę, że w kolejnych latach coraz częściej będzie pożądaną cechą, szczególnie tam, gdzie trzeba przeprowadzić rozwiązanie od rozmowy o problemie do działającego wdrożenia.
+Port type checkera TypeScript 7 do **Rusta**, rozwijany w ramach projektu Oxc przez Cloudflare i VoidZero we współpracy z zespołem TypeScripta. Jest oficjalnie eksperymentalny, a celem jest stabilna wersja na TS 7.1 ze 100% zgodnością. Cloudflare obiecuje do 8x szybciej niż tsgo, ale niezależne porównania mówią raczej o ok. 3x.
 
-Jeśli AI pomaga szybciej wejść w nieznane API lub przygotować pierwszą implementację, większą część przewagi może dawać umiejętność połączenia różnych obszarów. Trzeba rozumieć, jak decyzja w interfejsie wpływa na backend, dane, koszty i pracę użytkownika. Przydaje się też umiejętność rozmowy z kimś, kto opisuje problem bez technicznego słownictwa.
+### Deno
 
-Dobrym przykładem jest **FDE, czyli Forward Deployed Engineer**. W [opisie tej roli w Palantirze](https://jobs.lever.co/palantir/73d1a90c-162d-4cb6-9e0c-4c8de9561ad0) zakres pracy obejmuje bezpośrednią współpracę z klientem, projektowanie architektury, pracę z danymi i tworzenie aplikacji. Inżynier bierze odpowiedzialność za realizację projektu od początku do końca, więc potrzebuje kompetencji wykraczających poza jeden fragment stacku.
+9 października Ryan Dahl ogłosił, że cały zespół Deno **dołącza do Cloudflare**. Deno Deploy zostanie zamknięty po 6 miesiącach, a sam runtime dostanie jeszcze rok miesięcznych poprawek błędów i bezpieczeństwa, po czym oficjalny rozwój się kończy. Projekt zostaje open source, ale nie wiadomo, kto go przejmie.
 
-Ten zakres odpowiedzialności dobrze pokazuje, po co rozwijać szerokie kompetencje. Rozumienie kilku obszarów pomaga dostrzec zależności, wyjaśnić decyzję klientowi i ustalić, gdzie potrzebna jest pomoc specjalisty. W takiej wszechstronności widzę wartość.
+### Bun przepisany na Rusta
 
-## Gdzie widzę wartość
+Bun został przeportowany z Zig do **Rusta** (PR zmergowany w maju), a większość pracy wykonały agenty Claude. Ostatnią wersją w Zigu jest 1.3.14. Zespół deklaruje, że architektura i struktury danych zostały te same, a binarka jest mniejsza.
 
-Backend i cała „otoczka” aplikacji wydają mi się sensownym kierunkiem poszerzania kompetencji. Bazy danych, bezpieczeństwo, infrastruktura, wdrożenia i monitoring pomagają zrozumieć, co dzieje się z aplikacją od wysłania żądania aż po zapis danych i co sprawdzić, kiedy coś przestaje działać.
+## AI
 
-Widzę w tym realną wartość. Dobrze zaprojektować uprawnienia, przeprowadzić migrację bez utraty danych czy znaleźć przyczynę wolnego endpointu trzeba niezależnie od tego, kto napisał kod. Taka wiedza pomaga podejmować lepsze decyzje i brać odpowiedzialność za większą część rozwiązania.
+W tym roku oficjalnie każdy raczej poważny developer zaakceptował AI. Coraz więcej frameworków i narzędzi tworzy się głównie pod agentów AI, a nie pod developerów.
 
-Skoro przygotowanie implementacji kosztuje coraz mniej czasu, większą wartość widzę w rozumieniu całego rozwiązania i konsekwencji jego wdrożenia. Szybszy bundler skróci oczekiwanie na build, a AI przygotuje kod. Nadal ktoś musi ocenić, co naprawdę jest gotowe, co wymaga jeszcze pracy i dlaczego, zanim szybsze narzędzia zamienią się po prostu w krótszy termin.
+Ważną kwestią pozostaje balans pomiędzy ceną tokena a szybkością dowożenia zadań. Niby domyślnym podejściem jest tworzenie wszystkiego poprzez agentów, ale nikt jakoś nie mówi o kosztach. Subskrypcja, a ceny po API to całkowicie dwa różne światy, a darmowe opcje znikają jedna po drugiej: Copilot dla studentów ograniczył Claude'a i Copilota, a OpenCode praktycznie zlikwidował darmowego DeepSeek Flash. Cena tokena wcale nie spada, więc bardzo ciekawi mnie, czy ceny subskrypcji wzrosną.
+
+## Zabezpieczenie agentów AI
+
+Skoro agenty dostają coraz więcej uprawnień (terminal, repozytorium, dostęp do sieci, czasem do produkcji), to trzeba o nich myśleć jak o **niezaufanym juniorze z dostępem root**. Nawet dobry model się myli, a do tego może zostać oszukany przez treść, którą czyta.
+
+Praktyczne minimum, które widzę na 2027:
+
+- **Piaskownica.** Agent pracuje w kontenerze lub osobnym środowisku, a nie na moim głównym systemie z dostępem do wszystkiego.
+- **Zasada najmniejszych uprawnień.** Tylko potrzebne katalogi, tokeny z minimalnym zakresem i zakaz dotykania produkcji.
+- **Sekrety poza zasięgiem.** Klucze API i pliki `.env` nie powinny być dostępne dla agenta, jeśli nie jest to absolutnie konieczne.
+- **Ograniczona sieć.** Lista dozwolonych domen zmniejsza ryzyko wycieku danych.
+- **Prompt injection.** Agent czytający issue, dokumentację czy stronę WWW może dostać w nich ukryte instrukcje. Treść z zewnątrz to dane, a nie polecenia.
+- **Zatwierdzanie ryzykownych akcji.** Usuwanie plików, `git push --force`, migracje bazy i deploy wymagają potwierdzenia człowieka.
+- **Kontrola zależności.** Agent potrafi dodać pakiet, który brzmi sensownie, ale jest nieistniejący albo podejrzany. Każda nowa zależność powinna przechodzić przeglądanie.
+- **Logi i możliwość cofnięcia zmian.** Małe commity, osobne branche i historia akcji agenta pozwalają szybko wycofać szkody.
+
+## Wnioski końcowe
+
+2026 był rokiem **konsolidacji i przetasowań**. Ekosystem JS stał się szybszy (Rolldown, TypeScript w Go i Ruście, Bun w Ruście), a jednocześnie mniej różnorodny. Deno trafiło do Cloudflare, Remix zostawił Reacta, a nowe narzędzia coraz częściej powstają z myślą o agentach.
+
+Największą zmianą nie jest jednak żadna biblioteka, tylko **sposób pracy**. AI przestało być ciekawostką i stało się domyślnym narzędziem. Skoro pisanie kodu jest tanie, wartością staje się **weryfikacja i kontrola**: czy to działa, czy jest bezpieczne i czy wiem, co agent właściwie zrobił.
+
+Na 2027 mam trzy plany:
+
+1. Zbudować nawyk weryfikacji (testy, typy, CI, małe diffy) zamiast ufać pierwszej wersji.
+2. Traktować agentów jak niezaufane narzędzia: z piaskownicą, ograniczonymi uprawnieniami i zatwierdzaniem ryzykownych akcji.
+3. Pogłębić backend i nie tracić umiejętności pisania kodu własnymi rękami.
+
+A jak wygląda to u Was? Dajecie agentom wolną rękę, czy trzymacie ich krótko? Napiszcie w komentarzu. 👋
