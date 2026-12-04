@@ -30,7 +30,7 @@ export function BlogSearch({ items }: Props) {
             aria-haspopup="dialog"
             aria-expanded={search.state !== "closed"}
             aria-controls="blog-search-modal"
-            className="cursor-pointer border-border bg-background-secondary/60 text-foreground-secondary shadow-accent-sm hover:border-accent/30 hover:text-foreground focus-visible:ring-accent/30 inline-flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2 text-left transition-all duration-200 focus-visible:ring-2 focus-visible:outline-none md:px-4"
+            className="cursor-pointer border-border bg-background-secondary/40 text-foreground-secondary shadow-accent-sm hover:border-accent/30 hover:text-foreground focus-visible:ring-accent/30 inline-flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2 text-left transition-all duration-200 focus-visible:ring-2 focus-visible:outline-none md:px-4"
          >
             <span className="inline-flex min-w-0 items-center gap-2.5">
                <svg
