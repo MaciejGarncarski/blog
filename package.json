@@ -19,6 +19,7 @@
       "@astrojs/rss": "^4.0.19",
       "@astrojs/sitemap": "^3.7.6",
       "@astrojs/vercel": "^11.0.22",
+      "@ramka/react": "^0.1.0",
       "@tailwindcss/vite": "^4.3.3",
       "@tanstack/charts": "^1.0.0",
       "@types/react": "^19.3.0",

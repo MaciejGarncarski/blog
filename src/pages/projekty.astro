@@ -1,17 +1,67 @@
 ---
-import { Picture } from "astro:assets";
+import { getImage } from "astro:assets";
 
 import Layout from "@layouts/layout.astro";
 import Seo from "@/components/seo.astro";
-import Tag from "@/components/tag.astro";
 import { projects } from "@/data/projects";
-import AccentShimmer from "@/components/ui/accent-shimmer.astro";
+import {
+  ProjectsGallery,
+  type ProjectGalleryItem,
+} from "@/components/projects/projects-lightbox";
 
 const seoData = {
   title: "Projekty",
   description:
     "Przeglądaj moje najciekawsze projekty programistyczne, które pokazują moje umiejętności i pasję do tworzenia innowacyjnych rozwiązań.",
 };
+
+const galleryProjects: ProjectGalleryItem[] = await Promise.all(
+  projects.map(async (project) => {
+    if (!project.thumbnail) {
+      return {
+        id: project.id,
+        title: project.title,
+        description: project.description,
+        tags: project.tags,
+        lightbox: null,
+      };
+    }
+
+    const [thumb, full] = await Promise.all([
+      getImage({
+        src: project.thumbnail,
+        width: 1024,
+        height: 504,
+        format: "webp",
+        fit: "cover",
+        position: "center",
+      }),
+      getImage({
+        src: project.thumbnail,
+        width: 1792,
+        height: 882,
+        format: "webp",
+        fit: "cover",
+        position: "center",
+      }),
+    ]);
+
+    return {
+      id: project.id,
+      title: project.title,
+      description: project.description,
+      tags: project.tags,
+      lightbox: {
+        id: project.id,
+        title: project.title,
+        thumbSrc: thumb.src,
+        src: full.src,
+        width: full.attributes.width ? Number(full.attributes.width) : 1792,
+        height: full.attributes.height ? Number(full.attributes.height) : 882,
+      },
+    };
+  }),
+);
 ---
 
 <Layout>
@@ -26,67 +76,6 @@ const seoData = {
       </p>
     </header>
 
-    <ul class="flex flex-col gap-3">
-      {projects.map((project, idx) => (
-        <li>
-          <a
-            href={`/projekty/${project.id}`}
-            class="group border-border/50 bg-card-surface hover:border-accent/30 focus-visible:border-accent/50 relative flex flex-col gap-4 overflow-hidden rounded-xl border p-3.5 outline-none transition-colors duration-200 md:flex-row md:items-center md:gap-6"
-          >
-            <AccentShimmer opacity={20} />
-
-            {project.thumbnail ? (
-              <div
-                class="border-border/50 bg-background-secondary relative w-full shrink-0 overflow-hidden rounded-lg border md:w-56 lg:w-60"
-                style="aspect-ratio: 128 / 63;"
-              >
-                <Picture
-                  formats={["jxl", "webp"]}
-                  src={project.thumbnail}
-                  alt={project.title}
-                  width={1024}
-                  height={504}
-                  widths={[512, 768, 1024]}
-                  sizes="(max-width: 767px) calc(100vw - 3rem), 15rem"
-                  fit="cover"
-                  position="center"
-                  priority={idx < 2}
-                  pictureAttributes={{ class: "block size-full" }}
-                  class="size-full object-cover"
-                />
-              </div>
-            ) : (
-              <div
-                class="border-border/50 bg-background text-foreground-secondary flex w-full shrink-0 items-center justify-center rounded-lg border text-xs md:w-56 lg:w-60"
-                style="aspect-ratio: 128 / 63;"
-              >
-                Brak podglądu
-              </div>
-            )}
-
-            <div class="flex min-w-0 flex-1 flex-col gap-2">
-              <h2 class="text-foreground group-hover:text-accent group-focus-visible:text-accent text-lg font-semibold leading-snug text-pretty transition-colors duration-200">
-                {project.title}
-              </h2>
-
-              <p class="text-foreground-body line-clamp-2 text-caption leading-relaxed">
-                {project.description}
-              </p>
-
-              <div class="mt-1 flex flex-wrap items-center gap-1.5" role="list">
-                {project.tags.slice(0, 4).map((tag) => (
-                  <Tag variant="small" role="listitem">
-                    {tag}
-                  </Tag>
-                ))}
-                {project.tags.length > 4 && (
-                  <Tag variant="small">+{project.tags.length - 4}</Tag>
-                )}
-              </div>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <ProjectsGallery client:load projects={galleryProjects} />
   </div>
 </Layout>

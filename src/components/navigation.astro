@@ -41,8 +41,8 @@ const isBlogPostPage =
 
 <header class="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 pt-4 md:top-5 md:pt-0">
   <div class="w-full max-w-[60rem]">
-    <nav class="border-border/50 border-t-border/30 border-x-border/40 bg-background/82 shadow-accent-sm relative flex items-center justify-between gap-2 overflow-hidden rounded-2xl border px-2.5 py-1.5 backdrop-blur-xl md:px-4 md:py-2">
-      <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent via-accent/[0.04] to-transparent"></div>
+    <nav class="border-border/50 border-t-border/30 border-x-border/40 bg-background shadow-accent-sm relative flex items-center justify-between gap-2 overflow-hidden rounded-2xl border px-2.5 py-1.5 backdrop-blur-xl md:px-4 md:py-2">
+      <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent via-accent/4 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-accent/20 to-transparent"></div>
 
       <a href="/" class="group relative flex shrink-0 items-center gap-2.5">
@@ -86,7 +86,7 @@ const isBlogPostPage =
                 class={clsx(
                   "relative inline-flex items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-[color,background-color,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
                   active
-                    ? "bg-accent/[0.11] text-accent shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-accent)_10%,transparent)]"
+                    ? "bg-accent/11 text-accent shadow-[inset_0_1px_0_color-mix(in_oklab,var(--color-accent)_10%,transparent)]"
                     : "text-foreground-secondary hover:bg-accent/[0.07] hover:text-foreground",
                 )}
               >
@@ -162,7 +162,7 @@ const isBlogPostPage =
           class="relative overflow-hidden rounded-2xl transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
           style="transform: translateY(-0.6rem) scale(0.985);"
         >
-          <div class="border-border/50 bg-background/90 absolute inset-0 rounded-2xl border backdrop-blur-lg"></div>
+          <div class="border-border/50 bg-background/90 absolute inset-0 rounded-2xl border"></div>
           <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent via-accent/5 to-transparent"></div>
           <ul class="relative flex flex-col gap-0.5 p-2">
             {navigationData.map((n, index) => {
@@ -184,7 +184,7 @@ const isBlogPostPage =
                     class={clsx(
                       "flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-[transform,opacity,background-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                       active
-                        ? "bg-accent/[0.11] text-accent"
+                        ? "bg-accent/11 text-accent"
                         : "text-foreground-secondary hover:bg-accent/[0.07] hover:text-foreground",
                     )}
                   >

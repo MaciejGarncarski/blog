@@ -5,9 +5,13 @@ import Seo from "@/components/seo.astro";
 import Tag from "@/components/tag.astro";
 import { projects } from "@/data/projects";
 import Layout from "@/layouts/layout.astro";
-import { Picture } from "astro:assets";
+import { getImage } from "astro:assets";
 import ChevronIcon from "@/components/ui/chevron-icon.astro";
 import AccentShimmer from "@/components/ui/accent-shimmer.astro";
+import {
+  ProjectImageLightbox,
+  type ProjectLightboxItem,
+} from "@/components/projects/projects-lightbox";
 
 export async function getStaticPaths() {
   return projects.map((project) => ({
@@ -23,6 +27,27 @@ const projectUrl = new URL(`/projekty/${project.id}`, Astro.site).toString();
 const projectImageUrl = project.thumbnail
   ? new URL(project.thumbnail.src, Astro.site).toString()
   : undefined;
+
+let lightboxItem: ProjectLightboxItem | null = null;
+if (project.thumbnail) {
+  const full = await getImage({
+    src: project.thumbnail,
+    width: 1792,
+    height: 882,
+    format: "webp",
+    fit: "cover",
+    position: "center",
+  });
+
+  lightboxItem = {
+    id: project.id,
+    title: project.title,
+    thumbSrc: full.src,
+    src: full.src,
+    width: full.attributes.width ? Number(full.attributes.width) : 1792,
+    height: full.attributes.height ? Number(full.attributes.height) : 882,
+  };
+}
 const breadcrumbs = [
   { name: "Home", url: new URL("/", Astro.site).toString() },
   { name: "Projekty", url: new URL("/projekty", Astro.site).toString() },
@@ -82,25 +107,12 @@ const projectSchema = {
 
     <div class="relative">
       <AccentShimmer />
-      {project.thumbnail ? (
+      {lightboxItem ? (
         <div
           class="border-border/50 bg-background-secondary relative w-full overflow-hidden rounded-xl border"
           style="aspect-ratio: 128 / 63;"
         >
-          <Picture
-            formats={["jxl", "webp"]}
-            priority={true}
-            src={project.thumbnail}
-            alt={project.title}
-            width={1792}
-            height={882}
-            widths={[768, 1280, 1792]}
-            sizes="(max-width: 832px) calc(100vw - 2rem), 50rem"
-            fit="cover"
-            position="center"
-            pictureAttributes={{ class: "block size-full" }}
-            class="size-full object-cover"
-          />
+          <ProjectImageLightbox client:load item={lightboxItem} />
         </div>
       ) : (
         <div
