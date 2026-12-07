@@ -1,0 +1,176 @@
+---
+import SectionHeading from "@/components/about-page/section-heading.astro";
+import AccentShimmer from "../ui/accent-shimmer.astro";
+---
+
+<section id="kontakt" class="scroll-mt-24">
+  <SectionHeading title="Kontakt" />
+
+  <div class="mt-4 grid gap-8 md:gap-10">
+    <div class="flex flex-col gap-3">
+      <p class="text-foreground-body text-sm leading-relaxed text-pretty">
+        Szukam nowych możliwości. Jeśli masz ciekawy projekt albo ofertę,
+        napisz.
+        <br />
+        Odezwę się najszybciej, jak dam radę.
+      </p>
+    </div>
+
+    <form
+      id="contact-form"
+      class="relative flex flex-col gap-3 md:max-w-2xl"
+      novalidate
+    >
+      <!-- Honeypot -->
+      <div class="absolute -left-[9999px]" aria-hidden="true">
+        <label>
+          Website
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="flex flex-col gap-1.5">
+          <label
+            for="contact-name"
+            class="text-foreground-secondary text-xs font-medium"
+          >
+            Imię
+          </label>
+          <div class="relative">
+            <AccentShimmer />
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              maxlength="100"
+              class="border-border/60 bg-card-surface text-foreground placeholder:text-foreground/60 focus:border-accent/50 focus:ring-accent/15 w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors focus:ring-2"
+              placeholder="Twoje imię"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label
+            for="contact-email"
+            class="text-foreground-secondary text-xs font-medium"
+          >
+            Twój e-mail
+          </label>
+          <div class="relative">
+            <AccentShimmer />
+
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              maxlength="200"
+              class="border-border/60 bg-card-surface text-foreground placeholder:text-foreground/60 focus:border-accent/50 focus:ring-accent/15 w-full rounded-lg border px-3 py-2 text-sm outline-none transition-colors focus:ring-2"
+              placeholder="ty@firma.pl"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label
+          for="contact-message"
+          class="text-foreground-secondary text-xs font-medium"
+        >
+          Wiadomość
+        </label>
+        <div class="relative">
+          <AccentShimmer />
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            rows="4"
+            maxlength="5000"
+            class="border-border/60 bg-card-surface text-foreground placeholder:text-foreground/60 focus:border-accent/50 focus:ring-accent/15 w-full resize-y rounded-lg border px-3 py-2 text-sm leading-relaxed outline-none transition-colors focus:ring-2"
+            placeholder="Napisz, w czym mogę pomóc..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 pt-1">
+        <div class="relative">
+          <AccentShimmer />
+          <button
+            type="submit"
+            class="border-border/90 backdrop-blur-lg bg-accent/5 text-accent hover:bg-accent/12 focus-visible:ring-accent/30 inline-flex cursor-pointer items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Wyślij wiadomość
+          </button>
+        </div>
+        <p id="contact-status" class="text-sm" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { actions, isInputError } from "astro:actions";
+
+  document.addEventListener("astro:page-load", () => {
+    const form = document.getElementById(
+      "contact-form",
+    ) as HTMLFormElement | null;
+    const status = document.getElementById(
+      "contact-status",
+    ) as HTMLParagraphElement | null;
+    if (!form || !status) return;
+    if (form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+
+    const submitButton = form.querySelector(
+      'button[type="submit"]',
+    ) as HTMLButtonElement | null;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.textContent = "";
+      status.className = "text-sm";
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Wysyłam...";
+      }
+
+      const formData = new FormData(form);
+      const { error } = await actions.sendContact({
+        name: String(formData.get("name") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        message: String(formData.get("message") ?? ""),
+        website: String(formData.get("website") ?? ""),
+      });
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Wyślij wiadomość";
+      }
+
+      if (error) {
+        if (isInputError(error)) {
+          const firstField = Object.values(error.fields)
+            .flat()
+            .filter(Boolean)[0];
+          status.textContent = firstField ?? "Sprawdź pola formularza.";
+        } else {
+          status.textContent =
+            error.message || "Coś poszło nie tak. Spróbuj ponownie.";
+        }
+        status.className = "text-sm text-red-600 dark:text-red-400";
+        return;
+      }
+
+      form.reset();
+      status.textContent = "Dzięki! Wiadomość została wysłana.";
+      status.className = "text-sm text-green-700 dark:text-green-400";
+    });
+  });
+</script>

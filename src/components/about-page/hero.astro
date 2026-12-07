@@ -1,10 +1,38 @@
 ---
+import AccentShimmer from "../ui/accent-shimmer.astro";
 import HeroIllustration from "./hero-illustration.astro";
 import HeroSlider from "./hero-slider.astro";
 ---
 
 <header class="flex flex-col gap-8 py-4 md:flex-row md:items-center md:justify-between md:gap-10 md:pt-2 md:pb-4">
   <div class="flex flex-col gap-4">
+    <a
+      href="#kontakt"
+      class="text-accent relative border-accent/10 bg-accent/8 hover:bg-accent/12 inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide transition-colors duration-200"
+    >
+      <AccentShimmer />
+      <span class="size-4 animate-pulse" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="100%"
+          height="100%"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-briefcase-business preview-icon"
+        >
+          <path d="M12 12h.01" />
+          <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+          <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+          <rect width="20" height="14" x="2" y="6" rx="2" />
+        </svg>
+      </span>
+      Szukam pracy
+    </a>
+
     <h1 class="text-4xl leading-[1.1] font-bold tracking-tight text-balance md:text-5xl">
       Buduję aplikacje webowe.
     </h1>

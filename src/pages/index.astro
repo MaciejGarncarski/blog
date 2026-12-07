@@ -7,6 +7,7 @@ import Seo from "@/components/seo.astro";
 import Technologies from "@/components/about-page/technologies.astro";
 import HomeSectionBorder from "@/components/home-section-border.astro";
 import RecentPosts from "@/components/about-page/recent-posts.astro";
+import ContactSection from "@/components/about-page/contact-section.astro";
 
 const seoData = {
   title: "Programista aplikacji webowych",
@@ -34,6 +35,10 @@ const seoData = {
 
     <HomeSectionBorder>
       <RecentPosts />
+    </HomeSectionBorder>
+
+    <HomeSectionBorder>
+      <ContactSection />
     </HomeSectionBorder>
   </div>
 </Layout>
