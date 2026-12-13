@@ -1,90 +1,61 @@
 ---
 title: "Podsumowanie 2026"
-publishedDate: 2026-12-04
+publishedDate: 2026-12-13
 draft: false
-description: "Co zmieniło się przez rok w ekosystemie JS i nie tylko."
+description: "Dokąd zmierzał ekosystem JS w 2026 i co tak naprawdę go napędza."
 tags: ["Frontend", "AI", "Kariera"]
 ---
 
 ## Jaki był 2026?
 
-Dla mnie ten rok był chyba jednym z najdziwniejszych, odkąd interesuję się programowaniem. Z jednej strony zaobserwowałem mniej eksperymentów ze strony frontendu, a z drugiej strony totalny chaos spowodowany AI.
+Wyjątkowo dziwny rok, odkąd programuję: mniej eksperymentów we frontendzie, za to totalny chaos spowodowany AI.
 
-## Frameworki frontendowe
+## Co się wydarzyło
 
-W tym roku zostały wydane frameworki:
+**Frameworki**
 
-### Next.js 16.x
+- **Next.js 16.x**: pierwszy rok bez nowej wersji głównej, nacisk na DX i pracę z agentami.
+- **TanStack Start v1**: stabilny po **ponad** 2 latach, moim zdaniem za długo.
+- **Solid 2.0**: asynchroniczność w grafie reaktywności, breaking changes, SolidStart zastąpiony trybem Start jako wtyczką Vite.
+- **Remix 3**: **porzuca Reacta** na rzecz standardów webowych. Remix 2 żyje dalej jako React Router v7.
+- **Angular 22**: Signal Forms, `resource` i Angular Aria stabilne, domyślnie OnPush, wymaga TS 6 i Node 22+.
 
-Pierwszy rok bez nowej wersji głównej Next.js. Widać, że autorzy skupili się na usprawnieniach DX i pracy z agentami.
+**Tooling**
 
-### TanStack Start v1
+- **Vite 8**: jeden bundler, **Rolldown** w Rust, obietnica buildów 10-30x szybszych.
+- **TypeScript 7**: natywny port w **Go**, buildy 8-12x szybsze.
+- **tsrs**: port type checkera TS 7 do **Rusta** (Cloudflare i VoidZero), na razie eksperymentalny. Cloudflare obiecuje do 8x szybciej niż tsgo, niezależne testy mówią o ok. 3x.
+- **Deno**: cały zespół **dołącza do Cloudflare**, Deno Deploy zostaje zamknięty po 6 miesiącach, a runtime dostaje jeszcze rok poprawek i potem oficjalny rozwój się kończy. Projekt zostaje open source, ale w praktyce został **porzucony**.
+- **Bun**: przepisany z Zig na **Rusta**, w większości przez agenty Claude.
 
-Stabilna wersja meta-frameworka do Reacta. Zajęło to **ponad** 2 lata, co moim zdaniem jest zbyt długo.
+## Kierunek: szybciej, ciaśniej, pod agentów
 
-### Solid 2.0
+Ekosystem JS stał się szybszy (Rust i Go wszędzie), ale też mniej różnorodny. Coraz więcej narzędzi powstaje z myślą o agentach AI, a nie o developerach.
 
-Po pięciu latach od wersji 1.0 Solid dostał asynchroniczność wbudowaną w graf reaktywności, więc `createResource` przestał być potrzebny. Wersja przynosi breaking changes, a SolidStart zostaje wycofany na rzecz trybu Start jako wtyczki Vite.
+## Co to wszystko napędza?
 
-### Remix 3.0
+Im dłużej na to patrzę, tym mniej widzę „zróbmy to, bo będzie lepiej dla wszystkich", a więcej: **hype, sławę i pieniądze**.
 
-Remix 3 **porzuca Reacta** i stawia na standardy webowe, więc to raczej nowy początek niż kolejna wersja. Dotychczasowe aplikacje Remix 2 mają być kontynuowane na React Router v7.
+- **Deno** to chyba najlepszy przykład. Runtime, który miał być lepszym Node'em, jest „porzucany", bo zespół przechodzi do Cloudflare. Kolejne pójście za kasą, a społeczność zostaje z projektem, o którego przyszłości nikt nic nie wie.
+- Cloudflare jednocześnie wypuszcza tsrs z hasłem „8x szybciej", które w niezależnych testach robi się ok. 3x. Marketing idzie przed rzetelnością.
+- Przepisanie Buna na Rusta za pomocą agentów to świetna historia i świetny nagłówek, niezależnie od tego, jak wiele zmienia dla użytkownika.
+- Remix porzucający Reacta to bardziej nowy produkt do sprzedania niż ewolucja.
+- **Wojenki AI brosów na Twitterze.** Co tydzień „ten model to koniec programistów", „tamten jest martwy", „to zmienia wszystko", a pod spodem fanbase'y firm kłócą się jak kibice o to, czyj agent jest lepszy. Zasięgi i followersi to waluta, więc im głośniej i bardziej skrajnie, tym lepiej. Merytoryka przegrywa z clickbaitem.
+- **Walka o adopcję za wszelką cenę.** Firmy AI biją się o użytkowników: resety limitów, powiększone limity, promocje „tylko teraz". Wygląda na to, że robią to z ogromnymi stratami, dopłacając do każdego, kto korzysta. Jednocześnie darmowe opcje znikają jedna po drugiej (Copilot dla studentów, DeepSeek Flash w OpenCode), a subskrypcja i API to dwa różne światy. Cena tokena nie spada, więc ciekawi mnie, czy gdy wyścig o rynek się skończy, rachunek nie trafi do nas.
 
-### Angular 22
+Open source nadal robi wspaniałe rzeczy, ale paliwem coraz częściej jest uwaga i budżet, a nie dobro wspólne. Warto o tym pamiętać, wybierając narzędzia na lata.
 
-Wydanie „dojrzewania": Signal Forms, `resource` i Angular Aria są już stabilne. Domyślnym wykrywaniem zmian jest teraz OnPush, a `HttpClient` używa Fetch. Wymaga TypeScript 6 i Node 22+.
+## Agenci to niezaufany junior z rootem
 
-## Tooling
+Skoro agenty dostają terminal, repozytorium, sieć, a czasem produkcję, trzeba je traktować jak **niezaufanego juniora z dostępem root**: piaskownica, najmniejsze uprawnienia, sekrety poza zasięgiem, ograniczona sieć, treści z zewnątrz jako dane (prompt injection), zatwierdzanie ryzykownych akcji przez człowieka, przegląd każdej nowej zależności i małe commity z możliwością cofnięcia.
 
-### Vite 8
+## Wnioski i plany na 2027
 
-Wersja stabilna wyszła w marcu i zastępuje esbuilda oraz Rollupa jednym bundlerem, **Rolldownem** napisanym w Rust. Zespół obiecuje buildy nawet 10-30x szybsze, przy zachowaniu kompatybilności z pluginami. Razem z Oxc tworzy to spójny, zunifikowany toolchain.
+2026 był rokiem **konsolidacji i przetasowań**. Największą zmianą nie jest żadna biblioteka, tylko **sposób pracy**: skoro pisanie kodu jest tanie, wartością staje się **weryfikacja i kontrola**.
 
-### TypeScript 7
+Jest też drugi problem. Skoro każdy z agentem może w weekend wygenerować aplikację, to mamy coś na kształt twierdzenia o nieskończonej liczbie małp z maszynami do pisania: któraś w końcu napisze „Hamleta", ale nikt nie przebije się przez morze reszty. W 2027 samo „umiem coś zbudować" nie wystarczy. Trzeba będzie **wybić się ponad nieskończoną liczbę małp z maszynami do pisania**: gustem, rozumieniem tego, co się robi, i odpowiedzialnością za efekt.
 
-Natywny port TypeScripta napisany w **Go**, stabilny od lipca. Pełne buildy są szybsze 8-12x, a edytor pokazuje pierwszy błąd po ułamku sekundy zamiast kilkunastu. Poprzednia wersja (6.0) była głównie krokiem przejściowym.
-
-### tsrs
-
-Port type checkera TypeScript 7 do **Rusta**, rozwijany w ramach projektu Oxc przez Cloudflare i VoidZero we współpracy z zespołem TypeScripta. Jest oficjalnie eksperymentalny, a celem jest stabilna wersja na TS 7.1 ze 100% zgodnością. Cloudflare obiecuje do 8x szybciej niż tsgo, ale niezależne porównania mówią raczej o ok. 3x.
-
-### Deno
-
-9 października Ryan Dahl ogłosił, że cały zespół Deno **dołącza do Cloudflare**. Deno Deploy zostanie zamknięty po 6 miesiącach, a sam runtime dostanie jeszcze rok miesięcznych poprawek błędów i bezpieczeństwa, po czym oficjalny rozwój się kończy. Projekt zostaje open source, ale nie wiadomo, kto go przejmie.
-
-### Bun przepisany na Rusta
-
-Bun został przeportowany z Zig do **Rusta** (PR zmergowany w maju), a większość pracy wykonały agenty Claude. Ostatnią wersją w Zigu jest 1.3.14. Zespół deklaruje, że architektura i struktury danych zostały te same, a binarka jest mniejsza.
-
-## AI
-
-W tym roku oficjalnie każdy raczej poważny developer zaakceptował AI. Coraz więcej frameworków i narzędzi tworzy się głównie pod agentów AI, a nie pod developerów.
-
-Ważną kwestią pozostaje balans pomiędzy ceną tokena a szybkością dowożenia zadań. Niby domyślnym podejściem jest tworzenie wszystkiego poprzez agentów, ale nikt jakoś nie mówi o kosztach. Subskrypcja, a ceny po API to całkowicie dwa różne światy, a darmowe opcje znikają jedna po drugiej: Copilot dla studentów ograniczył Claude'a i Copilota, a OpenCode praktycznie zlikwidował darmowego DeepSeek Flash. Cena tokena wcale nie spada, więc bardzo ciekawi mnie, czy ceny subskrypcji wzrosną.
-
-## Zabezpieczenie agentów AI
-
-Skoro agenty dostają coraz więcej uprawnień (terminal, repozytorium, dostęp do sieci, czasem do produkcji), to trzeba o nich myśleć jak o **niezaufanym juniorze z dostępem root**. Nawet dobry model się myli, a do tego może zostać oszukany przez treść, którą czyta.
-
-Praktyczne minimum, które widzę na 2027:
-
-- **Piaskownica.** Agent pracuje w kontenerze lub osobnym środowisku, a nie na moim głównym systemie z dostępem do wszystkiego.
-- **Zasada najmniejszych uprawnień.** Tylko potrzebne katalogi, tokeny z minimalnym zakresem i zakaz dotykania produkcji.
-- **Sekrety poza zasięgiem.** Klucze API i pliki `.env` nie powinny być dostępne dla agenta, jeśli nie jest to absolutnie konieczne.
-- **Ograniczona sieć.** Lista dozwolonych domen zmniejsza ryzyko wycieku danych.
-- **Prompt injection.** Agent czytający issue, dokumentację czy stronę WWW może dostać w nich ukryte instrukcje. Treść z zewnątrz to dane, a nie polecenia.
-- **Zatwierdzanie ryzykownych akcji.** Usuwanie plików, `git push --force`, migracje bazy i deploy wymagają potwierdzenia człowieka.
-- **Kontrola zależności.** Agent potrafi dodać pakiet, który brzmi sensownie, ale jest nieistniejący albo podejrzany. Każda nowa zależność powinna przechodzić przeglądanie.
-- **Logi i możliwość cofnięcia zmian.** Małe commity, osobne branche i historia akcji agenta pozwalają szybko wycofać szkody.
-
-## Wnioski końcowe
-
-2026 był rokiem **konsolidacji i przetasowań**. Ekosystem JS stał się szybszy (Rolldown, TypeScript w Go i Ruście, Bun w Ruście), a jednocześnie mniej różnorodny. Deno trafiło do Cloudflare, Remix zostawił Reacta, a nowe narzędzia coraz częściej powstają z myślą o agentach.
-
-Największą zmianą nie jest jednak żadna biblioteka, tylko **sposób pracy**. AI przestało być ciekawostką i stało się domyślnym narzędziem. Skoro pisanie kodu jest tanie, wartością staje się **weryfikacja i kontrola**: czy to działa, czy jest bezpieczne i czy wiem, co agent właściwie zrobił.
-
-Na 2027 mam trzy plany:
-
-1. Zbudować nawyk weryfikacji (testy, typy, CI, małe diffy) zamiast ufać pierwszej wersji.
-2. Traktować agentów jak niezaufane narzędzia: z piaskownicą, ograniczonymi uprawnieniami i zatwierdzaniem ryzykownych akcji.
+1. Budować nawyk weryfikacji (testy, typy, CI, małe diffy).
+2. Traktować agentów jak niezaufane narzędzia.
 3. Pogłębić backend i nie tracić umiejętności pisania kodu własnymi rękami.
+4. Stawiać na to, czego nie da się wygenerować jednym promptem: jakość, pomysł i własny punkt widzenia.
