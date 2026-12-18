@@ -17,6 +17,7 @@ export default defineConfig({
       },
    ],
    prefetch: true,
+   experimental: { parallelPrerender: true },
    site: "https://maciejg.dev",
    integrations: [
       sitemap({
