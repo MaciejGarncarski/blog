@@ -21,7 +21,13 @@ export type ProjectGalleryItem = {
 const controlButtonClass =
    "inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white/90 backdrop-blur-md transition-colors duration-150 hover:bg-black/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-30 cursor-pointer";
 
-function TriggerThumb({ item, priority = false }: { item: ProjectLightboxItem; priority?: boolean }) {
+function TriggerThumb({
+   item,
+   priority = false,
+}: {
+   item: ProjectLightboxItem;
+   priority?: boolean;
+}) {
    return (
       <Lightbox.Trigger
          itemId={item.id}

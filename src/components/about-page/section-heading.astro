@@ -1,15 +1,12 @@
 ---
 type Props = {
-  title: string;
-  id?: string;
+   title: string;
+   id?: string;
 };
 
 const { title, id } = Astro.props;
 ---
 
-<h2
-  class="text-accent text-xs md:text-sm font-semibold uppercase tracking-widest"
-  id={id}
->
-  {title}
+<h2 class="text-accent text-xs md:text-sm font-semibold uppercase tracking-widest" id={id}>
+   {title}
 </h2>

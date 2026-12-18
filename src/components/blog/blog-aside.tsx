@@ -152,10 +152,7 @@ export function BlogAside({ relatedPostData = [], relatedProjectData = [] }: Pro
    const hasRelated = relatedPostData.length > 0 || relatedProjectData.length > 0;
 
    return (
-      <aside
-         className="hidden lg:block lg:h-full lg:w-52 lg:shrink-0 lg:pt-7"
-         data-toc-aside
-      >
+      <aside className="hidden lg:block lg:h-full lg:w-52 lg:shrink-0 lg:pt-7" data-toc-aside>
          <div className="sticky top-30 flex flex-col gap-12 max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 ">
             <nav data-toc-nav aria-label="Spis treści">
                <div className="relative mb-3 flex items-center gap-2">

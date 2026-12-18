@@ -3,49 +3,43 @@ import AccentShimmer from "@/components/ui/accent-shimmer.astro";
 ---
 
 <div
-  class="shadow-accent relative my-10 overflow-hidden rounded-xl border border-accent/18"
-  data-demo-code-tabs
+   class="shadow-accent relative my-10 overflow-hidden rounded-xl border border-accent/18"
+   data-demo-code-tabs
 >
-  <AccentShimmer opacity={45} />
+   <AccentShimmer opacity={45} />
 
-  <div
-    class="border-b border-accent/12 bg-background-secondary flex items-stretch gap-0.5 px-2 pt-1.5"
-  >
-    <button
-      class="relative cursor-pointer rounded-t-lg border border-transparent bg-transparent px-4 pb-2 pt-1.5 text-sm font-medium text-foreground-secondary transition-all duration-200 hover:text-foreground data-active:border-accent/15 data-active:border-b-background-secondary data-active:bg-background data-active:text-accent"
-      data-tab-btn="demo"
-      data-active
-      type="button"
-    >
-      Demo
-    </button>
-    <button
-      class="relative cursor-pointer rounded-t-lg border border-transparent bg-transparent px-4 pb-2 pt-1.5 text-sm font-medium text-foreground-secondary transition-all duration-200 hover:text-foreground data-active:border-accent/15 data-active:border-b-background-secondary data-active:bg-background data-active:text-accent"
-      data-tab-btn="code"
-      type="button"
-    >
-      Kod
-    </button>
-  </div>
+   <div
+      class="border-b border-accent/12 bg-background-secondary flex items-stretch gap-0.5 px-2 pt-1.5"
+   >
+      <button
+         class="relative cursor-pointer rounded-t-lg border border-transparent bg-transparent px-4 pb-2 pt-1.5 text-sm font-medium text-foreground-secondary transition-all duration-200 hover:text-foreground data-active:border-accent/15 data-active:border-b-background-secondary data-active:bg-background data-active:text-accent"
+         data-tab-btn="demo"
+         data-active
+         type="button"
+      >
+         Demo
+      </button>
+      <button
+         class="relative cursor-pointer rounded-t-lg border border-transparent bg-transparent px-4 pb-2 pt-1.5 text-sm font-medium text-foreground-secondary transition-all duration-200 hover:text-foreground data-active:border-accent/15 data-active:border-b-background-secondary data-active:bg-background data-active:text-accent"
+         data-tab-btn="code"
+         type="button"
+      >
+         Kod
+      </button>
+   </div>
 
-  <div
-    class="**:data-rehype-pretty-code-figure:my-0 py-3 backdrop-blur-xs"
-    data-tab-panel="demo"
-  >
-    <slot name="demo" />
-  </div>
+   <div class="**:data-rehype-pretty-code-figure:my-0 py-3 backdrop-blur-xs" data-tab-panel="demo">
+      <slot name="demo" />
+   </div>
 
-  <div
-    class="**:data-rehype-pretty-code-figure:my-0 hidden"
-    data-tab-panel="code"
-  >
-    <slot name="code" />
-  </div>
+   <div class="**:data-rehype-pretty-code-figure:my-0 hidden" data-tab-panel="code">
+      <slot name="code" />
+   </div>
 </div>
 
 <script>
-  function initDemoCodeTabs() {
-    document.querySelectorAll("[data-demo-code-tabs]").forEach((container) => {
+function initDemoCodeTabs() {
+   document.querySelectorAll("[data-demo-code-tabs]").forEach((container) => {
       if (container.hasAttribute("data-tabs-initialized")) return;
       container.setAttribute("data-tabs-initialized", "");
 
@@ -53,33 +47,33 @@ import AccentShimmer from "@/components/ui/accent-shimmer.astro";
       const panels = container.querySelectorAll("[data-tab-panel]");
 
       buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const btnElement = btn as HTMLButtonElement;
-          const target = btn.getAttribute("data-tab-btn");
+         btn.addEventListener("click", () => {
+            const btnElement = btn as HTMLButtonElement;
+            const target = btn.getAttribute("data-tab-btn");
 
-          buttons.forEach((b) => {
-            const bElement = b as HTMLButtonElement;
-            if (bElement === btnElement) {
-              bElement.dataset.active = "true";
-            } else {
-              bElement.removeAttribute("data-active");
-            }
-          });
+            buttons.forEach((b) => {
+               const bElement = b as HTMLButtonElement;
+               if (bElement === btnElement) {
+                  bElement.dataset.active = "true";
+               } else {
+                  bElement.removeAttribute("data-active");
+               }
+            });
 
-          btnElement.dataset.active = "";
+            btnElement.dataset.active = "";
 
-          panels.forEach((panel) => {
-            if (panel.getAttribute("data-tab-panel") === target) {
-              panel.classList.remove("hidden");
-            } else {
-              panel.classList.add("hidden");
-            }
-          });
-        });
+            panels.forEach((panel) => {
+               if (panel.getAttribute("data-tab-panel") === target) {
+                  panel.classList.remove("hidden");
+               } else {
+                  panel.classList.add("hidden");
+               }
+            });
+         });
       });
-    });
-  }
+   });
+}
 
-  initDemoCodeTabs();
-  document.addEventListener("astro:after-swap", initDemoCodeTabs);
+initDemoCodeTabs();
+document.addEventListener("astro:after-swap", initDemoCodeTabs);
 </script>

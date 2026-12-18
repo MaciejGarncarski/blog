@@ -20,11 +20,7 @@
       color-scheme: light;
 
       --background: oklch(96% 0.01 260);
-      --background-secondary: color-mix(
-         in oklab,
-         oklch(95.5% 0.012 260) 90%,
-         var(--accent) 10%
-      );
+      --background-secondary: color-mix(in oklab, oklch(95.5% 0.012 260) 90%, var(--accent) 10%);
 
       --card-bg-from: color-mix(
          in oklab,

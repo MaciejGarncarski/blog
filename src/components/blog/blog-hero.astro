@@ -6,17 +6,17 @@ import Hr from "@/components/ui/hr.astro";
 import clsx from "clsx";
 
 type Props = {
-  post: {
-    id: string;
-    body?: string;
-    readingTime: number;
-    data: {
-      title: string;
-      publishedDate: Date;
-      updatedDate?: Date;
-      tags?: string[];
-    };
-  };
+   post: {
+      id: string;
+      body?: string;
+      readingTime: number;
+      data: {
+         title: string;
+         publishedDate: Date;
+         updatedDate?: Date;
+         tags?: string[];
+      };
+   };
 };
 
 const { post } = Astro.props;
@@ -27,19 +27,19 @@ const words = post.body ? post.body.split(/\s+/).length : 0;
 const publishDate = dateFormatter.format(new Date(post.data.publishedDate));
 
 const updateDate = post.data.updatedDate
-  ? dateFormatter.format(new Date(post.data.updatedDate))
-  : null;
+   ? dateFormatter.format(new Date(post.data.updatedDate))
+   : null;
 
 const tags = post.data.tags || [];
 const readTime = post.readingTime
-  ? Math.ceil(post.readingTime)
-  : calculateReadingTime(post.body || "");
+   ? Math.ceil(post.readingTime)
+   : calculateReadingTime(post.body || "");
 
 const isShortTitle = title.length <= 40;
 const isMediumTitle = title.length > 40 && title.length <= 65;
 
 const lastModifiedDateString = new Date(
-  post.data.updatedDate || post.data.publishedDate || new Date(),
+   post.data.updatedDate || post.data.publishedDate || new Date(),
 ).toISOString();
 
 const lastModified = updateDate ? updateDate : publishDate;
@@ -47,97 +47,92 @@ const isModified = updateDate && updateDate !== publishDate;
 ---
 
 <div class="lg:w-[85ch]">
-  <a
-    id="back-link"
-    href="/blog"
-    class="text-foreground-secondary hover:text-foreground group inline-flex w-fit items-center mb-6 gap-2 text-sm transition-colors duration-200"
-  >
-    <ChevronIcon
-      size={16}
-      direction="left"
-      customStyles="transition-transform group-hover:-translate-x-1"
-    />
-    Inne posty
-  </a>
+   <a
+      id="back-link"
+      href="/blog"
+      class="text-foreground-secondary hover:text-foreground group inline-flex w-fit items-center mb-6 gap-2 text-sm transition-colors duration-200"
+   >
+      <ChevronIcon
+         size={16}
+         direction="left"
+         customStyles="transition-transform group-hover:-translate-x-1"
+      />
+      Inne posty
+   </a>
 </div>
 
 <header class="relative flex w-full flex-col gap-6">
-  <div class="flex lg:flex-row flex-col gap-3 lg:gap-12 xl:gap-16">
-    <div class="flex flex-1 flex-col gap-3 md:gap-6">
-      <h1
-        class={clsx(
-          "text-2xl leading-tight font-bold text-pretty md:text-3xl",
-          {
-            "lg:text-4xl": isMediumTitle || isShortTitle,
-            "lg:text-3xl": !isShortTitle && !isMediumTitle,
-          },
-        )}
-      >
-        {title}
-      </h1>
+   <div class="flex lg:flex-row flex-col gap-3 lg:gap-12 xl:gap-16">
+      <div class="flex flex-1 flex-col gap-3 md:gap-6">
+         <h1
+            class={clsx("text-2xl leading-tight font-bold text-pretty md:text-3xl", {
+               "lg:text-4xl": isMediumTitle || isShortTitle,
+               "lg:text-3xl": !isShortTitle && !isMediumTitle,
+            })}
+         >
+            {title}
+         </h1>
 
-      <div class="text-foreground-secondary flex flex-col md:flex-row items-start flex-wrap md:items-center gap-x-2 gap-y-1 text-sm md:text-base">
-        <time
-          itemprop="datePublished"
-          datetime={lastModifiedDateString}
-          title={
-            isModified
-              ? `Data publikacji: ${publishDate}, data ostatniej modyfikacji: ${lastModified}`
-              : `Data publikacji: ${publishDate}`
-          }
-        >
-          {isModified
-            ? `Aktualizacja: ${lastModified}`
-            : `Publikacja: ${publishDate}`}
-        </time>
-        <span class="text-accent text-sm hidden md:inline">&bull;</span>
-        <span>{readTime} min. czytania</span>
-        <span class="text-accent text-sm hidden md:inline">&bull;</span>
-        <span>{words} słów</span>
+         <div
+            class="text-foreground-secondary flex flex-col md:flex-row items-start flex-wrap md:items-center gap-x-2 gap-y-1 text-sm md:text-base"
+         >
+            <time
+               itemprop="datePublished"
+               datetime={lastModifiedDateString}
+               title={isModified
+                  ? `Data publikacji: ${publishDate}, data ostatniej modyfikacji: ${lastModified}`
+                  : `Data publikacji: ${publishDate}`}
+            >
+               {isModified ? `Aktualizacja: ${lastModified}` : `Publikacja: ${publishDate}`}
+            </time>
+            <span class="text-accent text-sm hidden md:inline">&bull;</span>
+            <span>{readTime} min. czytania</span>
+            <span class="text-accent text-sm hidden md:inline">&bull;</span>
+            <span>{words} słów</span>
+         </div>
       </div>
-    </div>
-    {tags.length > 0 && (
-      <div class="flex mt-auto flex-wrap items-center gap-1.5 md:gap-x-3 md:gap-y-6 lg:max-w-[33%] lg:items-end lg:justify-end">
-        {tags.map((tag) => (
-          <Tag href={`/blog/tag/${normalizeTag(tag)}`}># {tag}</Tag>
-        ))}
-      </div>
-    )}
-  </div>
+      {tags.length > 0 && (
+         <div class="flex mt-auto flex-wrap items-center gap-1.5 md:gap-x-3 md:gap-y-6 lg:max-w-[33%] lg:items-end lg:justify-end">
+            {tags.map((tag) => (
+               <Tag href={`/blog/tag/${normalizeTag(tag)}`}># {tag}</Tag>
+            ))}
+         </div>
+      )}
+   </div>
 
-  <Hr class="w-full" />
+   <Hr class="w-full" />
 </header>
 
 <script>
-  function initLink() {
-    const backLink = document.getElementById("back-link");
-    if (!backLink) return;
+function initLink() {
+   const backLink = document.getElementById("back-link");
+   if (!backLink) return;
 
-    backLink.onclick = (e) => {
+   backLink.onclick = (e) => {
       const referrer = document.referrer;
       let isSameOrigin = false;
       let referrerPathname = "";
 
       try {
-        if (referrer) {
-          const referrerUrl = new URL(referrer);
-          isSameOrigin = referrerUrl.origin === window.location.origin;
-          referrerPathname = referrerUrl.pathname;
-        }
+         if (referrer) {
+            const referrerUrl = new URL(referrer);
+            isSameOrigin = referrerUrl.origin === window.location.origin;
+            referrerPathname = referrerUrl.pathname;
+         }
       } catch (err) {}
 
       if (isSameOrigin) {
-        e.preventDefault();
+         e.preventDefault();
 
-        if (referrerPathname === "/") {
-          window.location.href = "/blog";
-        } else {
-          history.back();
-        }
+         if (referrerPathname === "/") {
+            window.location.href = "/blog";
+         } else {
+            history.back();
+         }
       }
-    };
-  }
+   };
+}
 
-  document.addEventListener("DOMContentLoaded", initLink);
-  document.addEventListener("astro:after-swap", initLink);
+document.addEventListener("DOMContentLoaded", initLink);
+document.addEventListener("astro:after-swap", initLink);
 </script>

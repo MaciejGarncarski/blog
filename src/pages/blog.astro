@@ -10,25 +10,25 @@ import { getPostsSorted } from "@/lib/get-posts-sorted";
 const posts = await getPostsSorted();
 
 const searchItems = posts.map((post) => ({
-  id: post.id,
-  title: post.data.title,
-  description: post.data.description,
-  tags: post.data.tags,
-  body: post.body ?? "",
+   id: post.id,
+   title: post.data.title,
+   description: post.data.description,
+   tags: post.data.tags,
+   body: post.body ?? "",
 }));
 
 const seoData = {
-  title: "Blog",
-  description:
-    "Artykuły o architekturze systemów webowych, React, TypeScript, Node.js i praktyce pracy software engineera.",
+   title: "Blog",
+   description:
+      "Artykuły o architekturze systemów webowych, React, TypeScript, Node.js i praktyce pracy software engineera.",
 };
 ---
 
 <Layout>
-  <Seo slot="head" description={seoData.description} title={seoData.title} />
-  <BlogContainer>
-    <BlogTags />
-    <BlogSearch items={searchItems} client:load />
-    <BlogList posts={posts} />
-  </BlogContainer>
+   <Seo slot="head" description={seoData.description} title={seoData.title} />
+   <BlogContainer>
+      <BlogTags />
+      <BlogSearch items={searchItems} client:load />
+      <BlogList posts={posts} />
+   </BlogContainer>
 </Layout>

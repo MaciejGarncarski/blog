@@ -1,101 +1,100 @@
 ---
-
 ---
 
 <button
-  data-theme-switcher
-  aria-label="Przełącz motyw"
-  title="Przełącz motyw"
-  class="border-border/60 rounded-xl bg-background-secondary hover:bg-background-secondary/80 relative flex size-9 cursor-pointer items-center justify-center border transition-transform duration-200 hover:scale-104 active:scale-97 will-change-transform"
+   type="button"
+   data-theme-switcher
+   aria-label="Przełącz motyw"
+   title="Przełącz motyw"
+   class="border-border/60 rounded-xl bg-background-secondary hover:bg-background-secondary/80 relative flex size-9 cursor-pointer items-center justify-center border transition-transform duration-200 hover:scale-104 active:scale-97 will-change-transform"
 >
-  <span class="sr-only">Przełącz motyw</span>
+   <span class="sr-only">Przełącz motyw</span>
 
-  <!-- Sun icon (visible in dark mode — click to switch to light) -->
-  <svg
-    data-icon="sun"
-    xmlns="http://www.w3.org/2000/svg"
-    width="19"
-    height="19"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="absolute opacity-0 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-    ><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"
-    ></line><line x1="12" y1="21" x2="12" y2="23"></line><line
-      x1="4.22"
-      y1="4.22"
-      x2="5.64"
-      y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"
-    ></line><line x1="1" y1="12" x2="3" y2="12"></line><line
-      x1="21"
-      y1="12"
-      x2="23"
-      y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"
-    ></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg
-  >
+   <!-- Sun icon (visible in dark mode — click to switch to light) -->
+   <svg
+      aria-hidden="true"
+      data-icon="sun"
+      xmlns="http://www.w3.org/2000/svg"
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="absolute opacity-0 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+   >
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+   </svg>
 
-  <!-- Moon icon (visible in light mode — click to switch to dark) -->
-  <svg
-    data-icon="moon"
-    xmlns="http://www.w3.org/2000/svg"
-    width="19"
-    height="19"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="absolute opacity-0 transition-all duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]"
-    ><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg
-  >
+   <!-- Moon icon (visible in light mode — click to switch to dark) -->
+   <svg
+      aria-hidden="true"
+      data-icon="moon"
+      xmlns="http://www.w3.org/2000/svg"
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="absolute opacity-0 transition-all duration-500 ease-[cubic-bezier(0.34,1.36,0.64,1)]"
+   >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+   </svg>
 </button>
 
 <script>
-  import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
+import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
 
-  type Theme = "light" | "dark";
+type Theme = "light" | "dark";
 
-  function initThemeSwitcher() {
-    const button = document.querySelector("[data-theme-switcher]");
-    if (!button) return;
+function initThemeSwitcher() {
+   const button = document.querySelector("[data-theme-switcher]");
+   if (!button) return;
 
-    const icons = {
+   const icons = {
       sun: button.querySelector('[data-icon="sun"]'),
       moon: button.querySelector('[data-icon="moon"]'),
-    };
+   };
 
-    button.classList.remove("transition-transform", "duration-200");
-    icons.sun?.classList.remove("transition-all", "duration-500");
-    icons.moon?.classList.remove("transition-all", "duration-500");
+   button.classList.remove("transition-transform", "duration-200");
+   icons.sun?.classList.remove("transition-all", "duration-500");
+   icons.moon?.classList.remove("transition-all", "duration-500");
 
-    requestAnimationFrame(() => {
+   requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        button.classList.add("transition-transform", "duration-200");
-        icons.sun?.classList.add("transition-all", "duration-500");
-        icons.moon?.classList.add("transition-all", "duration-500");
+         button.classList.add("transition-transform", "duration-200");
+         icons.sun?.classList.add("transition-all", "duration-500");
+         icons.moon?.classList.add("transition-all", "duration-500");
       });
-    });
+   });
 
-    function getSystemTheme(): Theme {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
+   function getSystemTheme(): Theme {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+   }
 
-    function getStoredTheme(): Theme | null {
+   function getStoredTheme(): Theme | null {
       const stored = localStorage.getItem("theme");
       return stored === "light" || stored === "dark" ? stored : null;
-    }
+   }
 
-    function getEffectiveTheme(): Theme {
+   function getEffectiveTheme(): Theme {
       return getStoredTheme() ?? getSystemTheme();
-    }
+   }
 
-    function updateIcon(theme: Theme) {
+   function updateIcon(theme: Theme) {
       icons.sun?.classList.add("opacity-0", "scale-0", "rotate-90");
       icons.sun?.classList.remove("opacity-100", "scale-100", "rotate-0");
 
@@ -104,68 +103,59 @@
 
       const activeIcon = theme === "dark" ? icons.sun : icons.moon;
 
-      activeIcon?.classList.remove(
-        "opacity-0",
-        "scale-0",
-        "rotate-90",
-        "-rotate-90",
-      );
+      activeIcon?.classList.remove("opacity-0", "scale-0", "rotate-90", "-rotate-90");
       activeIcon?.classList.add("opacity-100", "scale-100", "rotate-0");
-    }
+   }
 
-    function setTheme(theme: Theme) {
+   function setTheme(theme: Theme) {
       const style = document.createElement("style");
       style.setAttribute("data-disable-transitions", "");
-      style.textContent =
-        "*, *::before, *::after { transition: none !important; }";
+      style.textContent = "*, *::before, *::after { transition: none !important; }";
       document.head.appendChild(style);
 
       document.documentElement.className = theme;
       updateIcon(theme);
 
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          style.remove();
-        });
+         requestAnimationFrame(() => {
+            style.remove();
+         });
       });
-    }
+   }
 
-    function toggleTheme() {
+   function toggleTheme() {
       const current = getEffectiveTheme();
       const target = current === "light" ? "dark" : "light";
       const osTheme = getSystemTheme();
 
       if (target === osTheme) {
-        localStorage.removeItem("theme");
+         localStorage.removeItem("theme");
       } else {
-        localStorage.setItem("theme", target);
+         localStorage.setItem("theme", target);
       }
 
       setTheme(target);
       window.dispatchEvent(new CustomEvent("theme-changed"));
-    }
+   }
 
-    updateIcon(getEffectiveTheme());
+   updateIcon(getEffectiveTheme());
 
-    button.addEventListener("click", toggleTheme);
-  }
+   button.addEventListener("click", toggleTheme);
+}
 
-  document.addEventListener(
-    "astro:before-swap",
-    (swapEvent: TransitionBeforeSwapEvent) => {
-      const stored = localStorage.getItem("theme");
-      const theme =
-        stored === "light" || stored === "dark"
-          ? stored
-          : window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
+document.addEventListener("astro:before-swap", (swapEvent: TransitionBeforeSwapEvent) => {
+   const stored = localStorage.getItem("theme");
+   const theme =
+      stored === "light" || stored === "dark"
+         ? stored
+         : window.matchMedia("(prefers-color-scheme: dark)").matches
+           ? "dark"
+           : "light";
 
-      swapEvent.newDocument.documentElement.className = theme;
-    },
-  );
+   swapEvent.newDocument.documentElement.className = theme;
+});
 
-  document.addEventListener("astro:after-swap", initThemeSwitcher);
+document.addEventListener("astro:after-swap", initThemeSwitcher);
 
-  initThemeSwitcher();
+initThemeSwitcher();
 </script>

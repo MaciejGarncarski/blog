@@ -10,35 +10,35 @@ import RecentPosts from "@/components/about-page/recent-posts.astro";
 import ContactSection from "@/components/about-page/contact-section.astro";
 
 const seoData = {
-  title: "Programista aplikacji webowych",
-  description:
-    "Tworzę aplikacje webowe w React, TypeScript i Node.js. Piszę o programowaniu, projektowaniu systemów i doświadczeniach z pracy nad projektami.",
+   title: "Programista aplikacji webowych",
+   description:
+      "Tworzę aplikacje webowe w React, TypeScript i Node.js. Piszę o programowaniu, projektowaniu systemów i doświadczeniach z pracy nad projektami.",
 };
 ---
 
 <Layout>
-  <Seo slot="head" description={seoData.description} title={seoData.title} />
-  <div class="mx-auto flex w-full max-w-[52rem] flex-col gap-10">
-    <Hero />
+   <Seo slot="head" description={seoData.description} title={seoData.title} />
+   <div class="mx-auto flex w-full max-w-[52rem] flex-col gap-10">
+      <Hero />
 
-    <HomeSectionBorder>
-      <Experience />
-    </HomeSectionBorder>
+      <HomeSectionBorder>
+         <Experience />
+      </HomeSectionBorder>
 
-    <HomeSectionBorder>
-      <OpenSource />
-    </HomeSectionBorder>
+      <HomeSectionBorder>
+         <OpenSource />
+      </HomeSectionBorder>
 
-    <HomeSectionBorder>
-      <Technologies />
-    </HomeSectionBorder>
+      <HomeSectionBorder>
+         <Technologies />
+      </HomeSectionBorder>
 
-    <HomeSectionBorder>
-      <RecentPosts />
-    </HomeSectionBorder>
+      <HomeSectionBorder>
+         <RecentPosts />
+      </HomeSectionBorder>
 
-    <HomeSectionBorder>
-      <ContactSection />
-    </HomeSectionBorder>
-  </div>
+      <HomeSectionBorder>
+         <ContactSection />
+      </HomeSectionBorder>
+   </div>
 </Layout>

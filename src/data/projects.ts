@@ -1,6 +1,5 @@
 import coincontrol from "@assets/projects/coincontrol.png";
 import kanban from "@assets/projects/kanban.png";
-import landing from "@assets/projects/landing.png";
 import snackRate from "@assets/projects/snack-rate.png";
 import twitchChatBot from "@assets/projects/twitch-chat-bot.png";
 import type { ImageMetadata } from "astro";

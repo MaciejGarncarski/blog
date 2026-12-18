@@ -4,78 +4,75 @@ import { getImage } from "astro:assets";
 import Layout from "@layouts/layout.astro";
 import Seo from "@/components/seo.astro";
 import { projects } from "@/data/projects";
-import {
-  ProjectsGallery,
-  type ProjectGalleryItem,
-} from "@/components/projects/projects-lightbox";
+import { ProjectsGallery, type ProjectGalleryItem } from "@/components/projects/projects-lightbox";
 
 const seoData = {
-  title: "Projekty",
-  description:
-    "Przeglądaj moje najciekawsze projekty programistyczne, które pokazują moje umiejętności i pasję do tworzenia innowacyjnych rozwiązań.",
+   title: "Projekty",
+   description:
+      "Przeglądaj moje najciekawsze projekty programistyczne, które pokazują moje umiejętności i pasję do tworzenia innowacyjnych rozwiązań.",
 };
 
 const galleryProjects: ProjectGalleryItem[] = await Promise.all(
-  projects.map(async (project) => {
-    if (!project.thumbnail) {
+   projects.map(async (project) => {
+      if (!project.thumbnail) {
+         return {
+            id: project.id,
+            title: project.title,
+            description: project.description,
+            tags: project.tags,
+            lightbox: null,
+         };
+      }
+
+      const [thumb, full] = await Promise.all([
+         getImage({
+            src: project.thumbnail,
+            width: 1024,
+            height: 504,
+            format: "webp",
+            fit: "cover",
+            position: "center",
+         }),
+         getImage({
+            src: project.thumbnail,
+            width: 1792,
+            height: 882,
+            format: "webp",
+            fit: "cover",
+            position: "center",
+         }),
+      ]);
+
       return {
-        id: project.id,
-        title: project.title,
-        description: project.description,
-        tags: project.tags,
-        lightbox: null,
+         id: project.id,
+         title: project.title,
+         description: project.description,
+         tags: project.tags,
+         lightbox: {
+            id: project.id,
+            title: project.title,
+            thumbSrc: thumb.src,
+            src: full.src,
+            width: full.attributes.width ? Number(full.attributes.width) : 1792,
+            height: full.attributes.height ? Number(full.attributes.height) : 882,
+         },
       };
-    }
-
-    const [thumb, full] = await Promise.all([
-      getImage({
-        src: project.thumbnail,
-        width: 1024,
-        height: 504,
-        format: "webp",
-        fit: "cover",
-        position: "center",
-      }),
-      getImage({
-        src: project.thumbnail,
-        width: 1792,
-        height: 882,
-        format: "webp",
-        fit: "cover",
-        position: "center",
-      }),
-    ]);
-
-    return {
-      id: project.id,
-      title: project.title,
-      description: project.description,
-      tags: project.tags,
-      lightbox: {
-        id: project.id,
-        title: project.title,
-        thumbSrc: thumb.src,
-        src: full.src,
-        width: full.attributes.width ? Number(full.attributes.width) : 1792,
-        height: full.attributes.height ? Number(full.attributes.height) : 882,
-      },
-    };
-  }),
+   }),
 );
 ---
 
 <Layout>
-  <Seo slot="head" description={seoData.description} title={seoData.title} />
-  <div class="mx-auto flex w-full max-w-[50rem] flex-col gap-8">
-    <header class="flex flex-col gap-4">
-      <h1 class="text-4xl leading-[1.1] font-bold tracking-tight text-balance md:text-5xl">
-        Projekty
-      </h1>
-      <p class="text-foreground-body max-w-[60ch] text-lg leading-relaxed text-pretty">
-        Wybrane projekty, które pokazują, jak podchodzę do budowania aplikacji.
-      </p>
-    </header>
+   <Seo slot="head" description={seoData.description} title={seoData.title} />
+   <div class="mx-auto flex w-full max-w-[50rem] flex-col gap-8">
+      <header class="flex flex-col gap-4">
+         <h1 class="text-4xl leading-[1.1] font-bold tracking-tight text-balance md:text-5xl">
+            Projekty
+         </h1>
+         <p class="text-foreground-body max-w-[60ch] text-lg leading-relaxed text-pretty">
+            Wybrane projekty, które pokazują, jak podchodzę do budowania aplikacji.
+         </p>
+      </header>
 
-    <ProjectsGallery client:load projects={galleryProjects} />
-  </div>
+      <ProjectsGallery client:load projects={galleryProjects} />
+   </div>
 </Layout>

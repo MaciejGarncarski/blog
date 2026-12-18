@@ -10,78 +10,78 @@ import { normalizeTag } from "@/lib/utils";
 import { BlogSearch } from "@/components/blog/blog-search";
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
-  const tagsMap = new Map();
+   const posts = await getPosts();
+   const tagsMap = new Map();
 
-  posts.forEach((post) => {
-    post.data.tags.forEach((tag) => {
-      const slug = normalizeTag(tag).toLowerCase();
+   posts.forEach((post) => {
+      post.data.tags.forEach((tag) => {
+         const slug = normalizeTag(tag).toLowerCase();
 
-      if (!tagsMap.has(slug)) {
-        tagsMap.set(slug, tag);
-      }
-    });
-  });
+         if (!tagsMap.has(slug)) {
+            tagsMap.set(slug, tag);
+         }
+      });
+   });
 
-  return Array.from(tagsMap.entries()).map(([slug, prettyName]) => ({
-    params: { tag: slug },
-    props: {
-      tag: prettyName,
-      canonicalUrl: `/blog/tag/${slug}`,
-    },
-  }));
+   return Array.from(tagsMap.entries()).map(([slug, prettyName]) => ({
+      params: { tag: slug },
+      props: {
+         tag: prettyName,
+         canonicalUrl: `/blog/tag/${slug}`,
+      },
+   }));
 }
 
 const { tag, canonicalUrl } = Astro.props;
 const posts = await getPostsSorted();
 
 const searchItems = posts.map((post) => ({
-  id: post.id,
-  title: post.data.title,
-  description: post.data.description,
-  tags: post.data.tags,
-  body: post.body ?? "",
+   id: post.id,
+   title: post.data.title,
+   description: post.data.description,
+   tags: post.data.tags,
+   body: post.body ?? "",
 }));
 
 const filteredPosts = posts.filter((post) => {
-  return post.data.tags.includes(tag);
+   return post.data.tags.includes(tag);
 });
 
 const tagUrl = new URL(canonicalUrl, Astro.site).toString();
 const itemListItems = filteredPosts.map((post) => {
-  const postUrl = new URL(`/blog/${post.id}`, Astro.site).toString();
+   const postUrl = new URL(`/blog/${post.id}`, Astro.site).toString();
 
-  return {
-    name: post.data.title,
-    url: postUrl,
-  };
+   return {
+      name: post.data.title,
+      url: postUrl,
+   };
 });
 
 const breadcrumbs = [
-  { name: "Home", url: new URL("/", Astro.site).toString() },
-  { name: "Blog", url: new URL("/blog", Astro.site).toString() },
-  { name: tag, url: tagUrl },
+   { name: "Home", url: new URL("/", Astro.site).toString() },
+   { name: "Blog", url: new URL("/blog", Astro.site).toString() },
+   { name: tag, url: tagUrl },
 ];
 
 const seoData = {
-  title: `Tag: ${tag}`,
-  description: `Artykuły o temacie ${tag}. Praktyczne wpisy o programowaniu, architekturze i pracy software engineera.`,
+   title: `Tag: ${tag}`,
+   description: `Artykuły o temacie ${tag}. Praktyczne wpisy o programowaniu, architekturze i pracy software engineera.`,
 };
 ---
 
 <Layout>
-  <Seo
-    slot="head"
-    description={seoData.description}
-    canonicalUrl={canonicalUrl}
-    title={seoData.title}
-    jsonLdType="CollectionPage"
-    itemListItems={itemListItems}
-    breadcrumbs={breadcrumbs}
-  />
-  <BlogContainer>
-    <BlogTags selectedTag={tag} />
-    <BlogSearch items={searchItems} client:load />
-    <BlogList posts={filteredPosts} />
-  </BlogContainer>
+   <Seo
+      slot="head"
+      description={seoData.description}
+      canonicalUrl={canonicalUrl}
+      title={seoData.title}
+      jsonLdType="CollectionPage"
+      itemListItems={itemListItems}
+      breadcrumbs={breadcrumbs}
+   />
+   <BlogContainer>
+      <BlogTags selectedTag={tag} />
+      <BlogSearch items={searchItems} client:load />
+      <BlogList posts={filteredPosts} />
+   </BlogContainer>
 </Layout>

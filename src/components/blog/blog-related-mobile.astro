@@ -3,8 +3,8 @@ import { getRelatedPosts, getRelatedProjects } from "@/lib/get-related-content";
 import AccentShimmer from "../ui/accent-shimmer.astro";
 
 type Props = {
-    relatedProjects?: string[];
-    relatedPosts?: string[];
+   relatedProjects?: string[];
+   relatedPosts?: string[];
 };
 
 const relatedProjects = Astro.props.relatedProjects || [];
@@ -16,77 +16,62 @@ const relatedPostData = relatedPosts.length > 0 ? await getRelatedPosts(relatedP
 const relatedProjectData = relatedProjects.length > 0 ? getRelatedProjects(relatedProjects) : [];
 ---
 
-{
-    isEmpty ? null : (
-        <section
-            class="anim-related relative border-border/50 flex flex-col gap-3 bg-card-surface rounded-xl border p-4"
-            aria-labelledby="powiazane"
-        >
-            <AccentShimmer />
-            <h2
-                id="powiazane"
-                class="text-foreground text-xl font-semibold md:text-2xl"
-            >
-                Powiązane treści
-            </h2>
+{isEmpty ? null : (
+   <section
+      class="anim-related relative border-border/50 flex flex-col gap-3 bg-card-surface rounded-xl border p-4"
+      aria-labelledby="powiazane"
+   >
+      <AccentShimmer />
+      <h2 id="powiazane" class="text-foreground text-xl font-semibold md:text-2xl">
+         Powiązane treści
+      </h2>
 
-            <div class="flex gap-6 flex-col">
-                {relatedPosts.length > 0 && (
-                    <div class="flex flex-col gap-3">
-                        <p class="text-foreground-secondary text-sm md:text-base">
-                            Inne wpisy na blogu, które mogą Cię zainteresować.
-                        </p>
-                        <ul class=" grid gap-3">
-                            {relatedPostData.map((post, i) => (
-                                <li
-                                    style={`--i: ${i}`}
-                                    class="related-item"
-                                >
-                                    <a
-                                        href={`/blog/${post.id}`}
-                                        class="border-border/50 bg-background hover:border-accent/30 hover:bg-background-secondary/50 block rounded-xl border p-4 transition-colors duration-200"
-                                    >
-                                        <p class="text-foreground font-medium">
-                                            {post.data.title}
-                                        </p>
-                                        <p class="text-foreground-secondary mt-1 text-sm leading-relaxed">
-                                            {post.data.description}
-                                        </p>
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
-
-                {relatedProjects.length > 0 && (
-                    <div class="flex flex-col gap-3">
-                        <p class="text-foreground-secondary text-sm md:text-base">
-                            Projekty, które rozwijają podobne tematy.
-                        </p>
-                        <ul class=" grid gap-3">
-                            {relatedProjectData.map((project, i) => (
-                                <li
-                                    style={`--i: ${i}`}
-                                    class="related-item"
-                                >
-                                    <a
-                                        href={`/projekty/${project.id}`}
-                                        class="border-border/50 bg-background hover:border-accent/30 hover:bg-background-secondary/50 block rounded-xl border p-4 transition-colors duration-200"
-                                    >
-                                        <p class="text-foreground font-medium">
-                                            {project.title}
-                                        </p>
-                                        <p class="text-foreground-secondary mt-1 text-sm leading-relaxed">
-                                            {project.description}
-                                        </p>
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
+      <div class="flex gap-6 flex-col">
+         {relatedPosts.length > 0 && (
+            <div class="flex flex-col gap-3">
+               <p class="text-foreground-secondary text-sm md:text-base">
+                  Inne wpisy na blogu, które mogą Cię zainteresować.
+               </p>
+               <ul class=" grid gap-3">
+                  {relatedPostData.map((post, i) => (
+                     <li style={`--i: ${i}`} class="related-item">
+                        <a
+                           href={`/blog/${post.id}`}
+                           class="border-border/50 bg-background hover:border-accent/30 hover:bg-background-secondary/50 block rounded-xl border p-4 transition-colors duration-200"
+                        >
+                           <p class="text-foreground font-medium">{post.data.title}</p>
+                           <p class="text-foreground-secondary mt-1 text-sm leading-relaxed">
+                              {post.data.description}
+                           </p>
+                        </a>
+                     </li>
+                  ))}
+               </ul>
             </div>
-        </section>
-    )
-}
+         )}
+
+         {relatedProjects.length > 0 && (
+            <div class="flex flex-col gap-3">
+               <p class="text-foreground-secondary text-sm md:text-base">
+                  Projekty, które rozwijają podobne tematy.
+               </p>
+               <ul class=" grid gap-3">
+                  {relatedProjectData.map((project, i) => (
+                     <li style={`--i: ${i}`} class="related-item">
+                        <a
+                           href={`/projekty/${project.id}`}
+                           class="border-border/50 bg-background hover:border-accent/30 hover:bg-background-secondary/50 block rounded-xl border p-4 transition-colors duration-200"
+                        >
+                           <p class="text-foreground font-medium">{project.title}</p>
+                           <p class="text-foreground-secondary mt-1 text-sm leading-relaxed">
+                              {project.description}
+                           </p>
+                        </a>
+                     </li>
+                  ))}
+               </ul>
+            </div>
+         )}
+      </div>
+   </section>
+)}

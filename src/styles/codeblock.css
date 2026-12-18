@@ -105,6 +105,21 @@ pre[data-language] {
    @apply pl-2;
 }
 
+/* ===== Focus blur ===== */
+.has-focused [data-line]:not([data-focused]) {
+   filter: blur(1.5px);
+   opacity: 0.65;
+   transition:
+      filter 0.3s,
+      opacity 0.3s;
+}
+
+.has-focused:hover [data-line],
+[data-rehype-pretty-code-title]:hover + pre [data-line] {
+   filter: none;
+   opacity: 1;
+}
+
 /* ===== Line numbers ===== */
 [data-rehype-pretty-code-figure] code[data-line-numbers] {
    counter-reset: line;
@@ -115,6 +130,10 @@ pre[data-language] {
    padding-left: 3.5rem;
 }
 
+[data-line]:not([data-diff])::before {
+   width: 2.75rem;
+}
+
 [data-rehype-pretty-code-figure] code[data-line-numbers] > [data-line]::before {
    counter-increment: line;
    content: counter(line);
@@ -123,10 +142,6 @@ pre[data-language] {
    width: 2.5rem;
    text-align: right;
    margin-right: 1rem;
-}
-
-[data-line]:not([data-diff])::before {
-   width: 2.75rem;
 }
 
 [data-rehype-pretty-code-figure] code[data-line-numbers] > [data-line]:not([data-diff])::before {
@@ -168,6 +183,12 @@ code:not([data-line-numbers]) > [data-line]:not([data-diff], [data-highlighted-l
    margin: 0 -5px;
 }
 
+[data-diff="add"]::before {
+   flex-shrink: 0;
+   margin-left: 0;
+   content: "+";
+}
+
 [data-rehype-pretty-code-figure] code[data-line-numbers] > [data-diff="add"]::before {
    flex-shrink: 0;
    margin-left: 0;
@@ -180,15 +201,14 @@ code:not([data-line-numbers]) > [data-line]:not([data-diff], [data-highlighted-l
    content: "+";
 }
 
-[data-diff="add"]::before {
-   flex-shrink: 0;
-   margin-left: 0;
-   content: "+";
-}
-
 [data-diff="remove"] {
    @apply bg-code-red/20 border-code-red/60;
    opacity: 0.8;
+}
+
+[data-diff="remove"]::before {
+   margin-left: 0;
+   content: "-";
 }
 
 [data-rehype-pretty-code-figure] code[data-line-numbers] > [data-diff="remove"]::before {
@@ -200,24 +220,4 @@ code:not([data-line-numbers]) > [data-line]:not([data-diff], [data-highlighted-l
    margin-left: 0.25rem;
    margin-right: 0.5rem;
    content: "-";
-}
-
-[data-diff="remove"]::before {
-   margin-left: 0;
-   content: "-";
-}
-
-/* ===== Focus blur ===== */
-.has-focused [data-line]:not([data-focused]) {
-   filter: blur(1.5px);
-   opacity: 0.65;
-   transition:
-      filter 0.3s,
-      opacity 0.3s;
-}
-
-.has-focused:hover [data-line],
-[data-rehype-pretty-code-title]:hover + pre [data-line] {
-   filter: none;
-   opacity: 1;
 }

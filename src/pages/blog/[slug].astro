@@ -14,12 +14,12 @@ import ChevronIcon from "@/components/ui/chevron-icon.astro";
 import Hr from "@/components/ui/hr.astro";
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
+   const posts = await getPosts();
 
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: post,
-  }));
+   return posts.map((post) => ({
+      params: { slug: post.id },
+      props: post,
+   }));
 }
 
 type Props = CollectionEntry<"blog"> & { readingTime: number };
@@ -32,128 +32,119 @@ const { Content } = await render(post);
 const canonicalUrl = `/blog/${post.id}`;
 const postUrl = new URL(canonicalUrl, Astro.site).toString();
 const breadcrumbs = [
-  { name: "Home", url: new URL("/", Astro.site).toString() },
-  { name: "Blog", url: new URL("/blog", Astro.site).toString() },
-  { name: post.data.title, url: postUrl },
+   { name: "Home", url: new URL("/", Astro.site).toString() },
+   { name: "Blog", url: new URL("/blog", Astro.site).toString() },
+   { name: post.data.title, url: postUrl },
 ];
 
 const relatedProjects = post.data.relatedProjects || [];
 const relatedPosts = post.data.relatedPosts || [];
-const relatedPostData =
-  relatedPosts.length > 0 ? await getRelatedPosts(relatedPosts) : [];
+const relatedPostData = relatedPosts.length > 0 ? await getRelatedPosts(relatedPosts) : [];
 const relatedProjectData = getRelatedProjects(relatedProjects);
 ---
 
 <Layout>
-  <SEO
-    slot="head"
-    description={post.data.description}
-    title={post.data.title}
-    canonicalUrl={canonicalUrl}
-    publishedDate={post.data.publishedDate.toISOString()}
-    updatedDate={post.data.updatedDate?.toISOString()}
-    ogImage={`/blog/${post.id}/og.png`}
-    category={post.data.tags?.[0]}
-    tags={post.data.tags}
-    breadcrumbs={breadcrumbs}
-  />
+   <SEO
+      slot="head"
+      description={post.data.description}
+      title={post.data.title}
+      canonicalUrl={canonicalUrl}
+      publishedDate={post.data.publishedDate.toISOString()}
+      updatedDate={post.data.updatedDate?.toISOString()}
+      ogImage={`/blog/${post.id}/og.png`}
+      category={post.data.tags?.[0]}
+      tags={post.data.tags}
+      breadcrumbs={breadcrumbs}
+   />
 
-  <article class="article-root flex flex-col gap-8 md:px-20">
-    <div class="anim-hero">
-      <BlogHero post={post} />
-    </div>
-
-    <div class="flex w-full flex-col justify-between lg:flex-row lg:gap-12 xl:gap-16">
-      <div class="w-full min-w-0 lg:max-w-[76ch]">
-        <div
-          class="anim-content motion-reduce:animation-none pb-14 text-base leading-7 text-pretty md:text-lg"
-          data-blog
-        >
-          <Content />
-        </div>
-
-        <div class="block lg:hidden">
-          <BlogRelatedMobile
-            relatedProjects={relatedProjects}
-            relatedPosts={relatedPosts}
-          />
-        </div>
+   <article class="article-root flex flex-col gap-8 md:px-20">
+      <div class="anim-hero">
+         <BlogHero post={post} />
       </div>
 
-      <div class="anim-toc">
-        <BlogAside
-          relatedPostData={relatedPostData}
-          relatedProjectData={relatedProjectData}
-          client:load
-        />
-      </div>
-    </div>
-  </article>
+      <div class="flex w-full flex-col justify-between lg:flex-row lg:gap-12 xl:gap-16">
+         <div class="w-full min-w-0 lg:max-w-[76ch]">
+            <div
+               class="anim-content motion-reduce:animation-none pb-14 text-base leading-7 text-pretty md:text-lg"
+               data-blog
+            >
+               <Content />
+            </div>
 
-  <div class="flex w-full max-w-full md:w-[calc(100%-8rem)] lg:w-full lg:max-w-[76ch] flex-col gap-6 pb-16 md:ml-16">
-    <Hr class="w-full" />
-    <nav
-      aria-label="Nawigacja między wpisami"
-      class="grid gap-2 sm:grid-cols-2 sm:gap-6"
-    >
-      {previousPost ? (
-        <a
-          href={`/blog/${previousPost.id}`}
-          class="group flex flex-col gap-1 rounded-lg py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50"
-        >
-          <span class="text-foreground-secondary/70 group-hover:text-accent flex items-center gap-1 text-xs transition-colors duration-200">
-            <ChevronIcon
-              size={13}
-              direction="left"
-              customStyles="text-foreground-secondary/50 transition-all duration-200 group-hover:-translate-x-0.5 group-hover:text-accent"
+            <div class="block lg:hidden">
+               <BlogRelatedMobile relatedProjects={relatedProjects} relatedPosts={relatedPosts} />
+            </div>
+         </div>
+
+         <div class="anim-toc">
+            <BlogAside
+               relatedPostData={relatedPostData}
+               relatedProjectData={relatedProjectData}
+               client:load
             />
-            Poprzedni
-          </span>
-          <span class="group-hover:text-accent line-clamp-2 text-sm leading-snug font-medium text-pretty text-foreground/90 transition-colors duration-200">
-            {previousPost.data.title}
-          </span>
-        </a>
-      ) : null}
-      {nextPost ? (
-        <a
-          href={`/blog/${nextPost.id}`}
-          class:list={[
-            "group flex flex-col items-end gap-1 rounded-lg py-2 text-right transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50",
-            !previousPost && "sm:col-start-2",
-          ]}
-        >
-          <span class="text-foreground-secondary/70 group-hover:text-accent flex items-center gap-1 text-xs transition-colors duration-200">
-            Następny
-            <ChevronIcon
-              size={13}
-              direction="right"
-              customStyles="text-foreground-secondary/50 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-            />
-          </span>
-          <span class="group-hover:text-accent line-clamp-2 text-sm leading-snug font-medium text-pretty text-foreground/90 transition-colors duration-200">
-            {nextPost.data.title}
-          </span>
-        </a>
-      ) : null}
-    </nav>
-  </div>
+         </div>
+      </div>
+   </article>
+
+   <div
+      class="flex w-full max-w-full md:w-[calc(100%-8rem)] lg:w-full lg:max-w-[76ch] flex-col gap-6 pb-16 md:ml-16"
+   >
+      <Hr class="w-full" />
+      <nav aria-label="Nawigacja między wpisami" class="grid gap-2 sm:grid-cols-2 sm:gap-6">
+         {previousPost ? (
+            <a
+               href={`/blog/${previousPost.id}`}
+               class="group flex flex-col gap-1 rounded-lg py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50"
+            >
+               <span class="text-foreground-secondary/70 group-hover:text-accent flex items-center gap-1 text-xs transition-colors duration-200">
+                  <ChevronIcon
+                     size={13}
+                     direction="left"
+                     customStyles="text-foreground-secondary/50 transition-all duration-200 group-hover:-translate-x-0.5 group-hover:text-accent"
+                  />
+                  Poprzedni
+               </span>
+               <span class="group-hover:text-accent line-clamp-2 text-sm leading-snug font-medium text-pretty text-foreground/90 transition-colors duration-200">
+                  {previousPost.data.title}
+               </span>
+            </a>
+         ) : null}
+         {nextPost ? (
+            <a
+               href={`/blog/${nextPost.id}`}
+               class:list={[
+                  "group flex flex-col items-end gap-1 rounded-lg py-2 text-right transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/50",
+                  !previousPost && "sm:col-start-2",
+               ]}
+            >
+               <span class="text-foreground-secondary/70 group-hover:text-accent flex items-center gap-1 text-xs transition-colors duration-200">
+                  Następny
+                  <ChevronIcon
+                     size={13}
+                     direction="right"
+                     customStyles="text-foreground-secondary/50 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+                  />
+               </span>
+               <span class="group-hover:text-accent line-clamp-2 text-sm leading-snug font-medium text-pretty text-foreground/90 transition-colors duration-200">
+                  {nextPost.data.title}
+               </span>
+            </a>
+         ) : null}
+      </nav>
+   </div>
 </Layout>
 
 <script>
-  function initCopyButtons() {
-    const codeBlocks = document.querySelectorAll(
-      "[data-rehype-pretty-code-figure]",
-    );
+function initCopyButtons() {
+   const codeBlocks = document.querySelectorAll("[data-rehype-pretty-code-figure]");
 
-    codeBlocks.forEach((figure) => {
+   codeBlocks.forEach((figure) => {
       if (figure.querySelector("[data-copy-btn]")) return;
 
-      const isCopyIgnored = figure
-        .querySelector("pre")
-        ?.hasAttribute("data-ignore-copy");
+      const isCopyIgnored = figure.querySelector("pre")?.hasAttribute("data-ignore-copy");
 
       if (isCopyIgnored) {
-        return;
+         return;
       }
 
       const code = figure.querySelector("code");
@@ -166,65 +157,65 @@ const relatedProjectData = getRelatedProjects(relatedProjects);
       btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
 
       btn.addEventListener("click", async () => {
-        const text = code.textContent || "";
-        await navigator.clipboard.writeText(text);
+         const text = code.textContent || "";
+         await navigator.clipboard.writeText(text);
 
-        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
-        setTimeout(() => {
-          btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-        }, 2000);
+         btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+         setTimeout(() => {
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+         }, 2000);
       });
 
       figure.appendChild(btn);
-    });
-  }
+   });
+}
 
-  initCopyButtons();
-  document.addEventListener("astro:after-swap", initCopyButtons);
+initCopyButtons();
+document.addEventListener("astro:after-swap", initCopyButtons);
 </script>
 
 <style>
-  @keyframes fadeSlideUp {
-    from {
+@keyframes fadeSlideUp {
+   from {
       opacity: 0;
       transform: translateY(16px);
-    }
-    to {
+   }
+   to {
       opacity: 1;
       transform: translateY(0);
-    }
-  }
+   }
+}
 
-  .anim-hero {
-    opacity: 0;
-    animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
-  }
+.anim-hero {
+   opacity: 0;
+   animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
+}
 
-  .anim-toc {
-    opacity: 0;
-    animation: fadeInOnly 0.35s cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
-  }
+.anim-toc {
+   opacity: 0;
+   animation: fadeInOnly 0.35s cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
 
-  .anim-content {
-    opacity: 0;
-    animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 220ms forwards;
-  }
+.anim-content {
+   opacity: 0;
+   animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 220ms forwards;
+}
 
-  @keyframes fadeInOnly {
-    from {
+@keyframes fadeInOnly {
+   from {
       opacity: 0;
-    }
-    to {
+   }
+   to {
       opacity: 1;
-    }
-  }
+   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    .anim-hero,
-    .anim-toc,
-    .anim-content {
+@media (prefers-reduced-motion: reduce) {
+   .anim-hero,
+   .anim-toc,
+   .anim-content {
       opacity: 1;
       animation: none;
-    }
-  }
+   }
+}
 </style>
